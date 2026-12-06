@@ -1,0 +1,23 @@
+# CircleCI backup for mhvnsnt/GAME-Emulator — PARALLEL backup, NOT automatic failover.
+# GitHub Actions free minutes are exhausted (100% used, Dec 4, 2026). CircleCI
+# Free (30,000 credits/mo) runs the same checks as a SECOND system; it does
+# NOT take over automatically when GitHub Actions dies.
+# Mirrors the check commands from: .github/workflows/game-emulator-ci.yml
+# Connecting this repo needs the CircleCI org + GitHub OAuth tap (Mars).
+# GitHub Actions steps used by the source workflow(s) (not replicated here — the commands above are the check itself):
+#   - actions/checkout@v4
+#   - actions/setup-python@v5
+version: 2.1
+jobs:
+  checks:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - checkout
+      - run: ruff check src tests
+      - run: pytest -q
+workflows:
+  version: 2
+  checks:
+    jobs:
+      - checks
